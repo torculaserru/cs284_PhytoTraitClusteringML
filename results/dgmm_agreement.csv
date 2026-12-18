@@ -1,0 +1,10 @@
+comparison,n_taxa,ARI
+surface vs bottom DGMM (taxa in both strata),69,0.9079494624499725
+surface DGMM vs pooled DGMM,85,0.8326753988158139
+surface DGMM vs pooled GMM (Part I),85,0.45064755009628793
+surface DGMM vs taxonomic group,85,0.9107658859457822
+bottom DGMM vs pooled DGMM,77,0.7776326429060147
+bottom DGMM vs pooled GMM (Part I),77,0.3706388673848294
+bottom DGMM vs taxonomic group,77,0.8221672426432087
+pooled DGMM vs pooled GMM (Part I),93,0.4089355881456263
+pooled DGMM vs taxonomic group,93,0.8108612333189392

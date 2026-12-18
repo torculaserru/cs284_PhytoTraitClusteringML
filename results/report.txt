@@ -1,0 +1,103 @@
+==============================================================================
+DATA SUMMARY
+==============================================================================
+Traits matrix : 93 taxa  Dinoflagellates=44, Diatoms=43, Cyanobacteria=4, Silicoflagellates=1, Green Algae=1
+Count records : 1283 raw rows -> 51 samples (station x date x depth)
+  split rows summed: 7 | replicate rows averaged: 30
+  taxa in traits but never counted: ['Dictyocha sp', 'Monoraphidinium sp']
+  env join note: station PB216 2025-02-09 depth 0.5 m -> NO env record for this station/date
+  env join note: station PB216 2025-08-15 depth 1.0 m -> matched to env record dated 2025-08-16
+  env join note: station PB216 2026-04-29 depth 1.0 m -> matched to env record dated 2026-04-30
+  samples with >=1 missing environmental variable: 16/51 (median-imputed inside each CV fold)
+
+==============================================================================
+TRAIT SPACE (PCA)
+==============================================================================
+18 trait columns -> 7 PCs retain 86.1% variance (mode='weighted'). Per-PC: 37.9%, 16.0%, 8.0%, 7.5%, 7.2%, 5.1%, 4.5%
+
+==============================================================================
+GAUSSIAN MIXTURE MODEL (EM)
+==============================================================================
+Selected K=4, covariance='full'  BIC=1724.0  AIC=1361.8  silhouette=0.450  EM converged=True
+Top-5 solutions by BIC:
+      cov  k     bic     aic  silhouette  min_cluster_size
+     tied  7 1556.31 1346.11        0.46                 1
+     tied  8 1560.81 1330.34        0.40                 1
+     tied  6 1590.95 1401.00        0.50                 1
+spherical  8 1669.66 1489.85        0.35                 1
+spherical  7 1716.52 1559.50        0.37                 1
+Mean assignment certainty = 1.000; species with max p < 0.8: 0
+Bootstrap stability (ARI vs reference, 200 resamples): mean=0.78, 5-95% = [0.59, 0.97]
+Sensitivity of the selected solution to reg_covar (EM covariance floor):
+ reg_covar covariance  K  min_cluster  ARI_vs_selected
+     0.001       full  7            4            0.736
+      0.01       full  4            4                1
+      0.05       full  4            4                1
+       0.1  spherical  5            4            0.732
+
+Trait clusters vs taxonomic group: ARI=0.76 (1 = clusters replicate taxonomy, 0 = unrelated)
+group    CYANOBACTERIA  DIATOMS  DINOFLAGELLATES  GREEN ALGAE  SILICOFLAGELLATES
+cluster                                                                         
+C1                   4        0                0            0                  0
+C2                   0       42                0            0                  0
+C3                   0        1               13            1                  1
+C4                   0        0               31            0                  0
+
+Cluster profiles:
+         n_species  median_ESD_um  median_biovolume_um3  median_pgC_cell  median_lw_ratio  frac_colonial  frac_hab  frac_toxin  frac_nfix  frac_mixotroph  frac_resting  frac_swimmer           dominant_group                                                               signature
+cluster                                                                                                                                                                                                                                                                               
+C1               4          11.68                833.56           119.46             0.52           1.00      1.00        1.00       1.00            0.25          0.00          0.00      CYANOBACTERIA (4/4)                   high n_fix, high cell_cover_peptidoglycan, high toxin
+C2              42          24.08               7315.28           391.95             2.33           0.60      0.17        0.02       0.00            0.00          0.05          0.00          DIATOMS (42/42)  high cell_cover_siliceous, low motility_swimmer, high motility_floater
+C3              16          30.08              14434.74          1678.69             1.50           0.00      0.44        0.19       0.00            0.00          0.31          0.81  DINOFLAGELLATES (13/16)  high metabolic_heterotroph, low colony_chain, low cell_cover_siliceous
+C4              31          41.83              38331.49          4312.66             1.16           0.29      0.74        0.45       0.00            1.00          0.68          1.00  DINOFLAGELLATES (31/31)      high metabolic_mixotroph, high mixotrophy, low metabolic_autotroph
+
+==============================================================================
+BIOMASS (µg C L-1)
+==============================================================================
+Trait-cluster biomass summary across samples:
+    mean  median    max
+C1  0.08    0.00   0.54
+C2 61.10   22.42 443.85
+C3 26.43    5.71 255.78
+C4 28.05    2.78 360.45
+Fraction of zero-biomass samples per cluster: C1=0.43, C2=0.00, C3=0.00, C4=0.06
+
+Modelling on 51 samples; CV = grouped by station (6 folds x 5 repeats)
+
+==============================================================================
+BIOMASS PREDICTION — out-of-fold skill on log10(B+1)
+==============================================================================
+Trait-cluster targets (R²):
+model   enet   rf  ridge
+target                  
+C1      0.24 0.34   0.21
+C2     -1.90 0.28  -1.28
+C3     -0.11 0.45  -0.01
+C4     -0.02 0.50   0.03
+TOTAL  -0.77 0.45  -0.47
+
+Aggregation comparison — model 'ridge' (same predictors, same CV):
+                 n_targets  median   mean  frac_positive
+scheme                                                  
+species                 52  -0.077 -0.113          0.231
+taxonomic_group          5   0.209  0.215          0.800
+trait_cluster            5  -0.011 -0.306          0.400
+Mann–Whitney U (trait-cluster R² > species R²): U=134.0, p=0.181
+(species benchmark = 52 taxa present in >= 8 samples)
+Best model for cluster targets (mean CV R²): rf
+
+RF importance (rows = predictors):
+       C1   C2   C3   C4
+temp 0.01 0.09 0.18 0.16
+par  0.04 0.04 0.06 0.06
+sal  0.05 0.47 0.46 0.51
+nox  0.48 0.11 0.09 0.08
+nh4  0.17 0.10 0.08 0.05
+si   0.19 0.07 0.04 0.06
+po4  0.06 0.13 0.10 0.09
+
+Caveats to state in the paper:
+  * 91 observed taxa, ~50 samples, 3 sampling campaigns: results are exploratory.
+  * GMM assumes Gaussian clusters; binary/one-hot traits are treated as numeric after PCA (a latent-class or Gower+PAM check is a good robustness test).
+  * Cell densities assumed cells/L; carbon_biomass assumed pg C/cell.
+  * Samples lacking CTD data (temp/sal/PAR) are median-imputed unless --drop-missing-env is used.

@@ -1,0 +1,234 @@
+{
+  "config": {
+    "data_dir": "/Users/errutorculas/Developer/mscs/cs284/data",
+    "out_dir": "/Users/errutorculas/Developer/mscs/cs284/results",
+    "traits_file": "pythoTraitsMatrix.csv",
+    "counts_file": "pythoCellCounts.csv",
+    "physchem_file": "SUSTAINPhysChem.csv",
+    "continuous_traits": [
+      "ESD",
+      "lw_ratio"
+    ],
+    "binary_traits": [
+      "colony_chain",
+      "hab",
+      "toxin",
+      "n_fix",
+      "resting"
+    ],
+    "categorical_traits": [
+      "metabolic",
+      "motility"
+    ],
+    "group_col": "group",
+    "pca_var_target": 0.85,
+    "pca_mode": "weighted",
+    "k_min": 2,
+    "k_max": 8,
+    "cov_types": [
+      "full",
+      "tied",
+      "diag",
+      "spherical"
+    ],
+    "n_init": 25,
+    "reg_covar": 0.05,
+    "reg_grid": [
+      0.001,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "min_cluster_size": 3,
+    "n_bootstrap": 1000,
+    "surface_depth_max": 3.0,
+    "min_stratum_samples": 8,
+    "min_target_nonzero": 4,
+    "dgmm_k1_range": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "dgmm_k1_fixed": null,
+    "dgmm_k2_options": [
+      1,
+      2
+    ],
+    "dgmm_rank_options": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "dgmm_cluster_level": "layer1",
+    "dgmm_n_init": 2,
+    "dgmm_max_iter": 2000,
+    "dgmm_tol": 1e-05,
+    "dgmm_n_init_final": 6,
+    "dgmm_final_max_iter": 2000,
+    "dgmm_final_tol": 1e-06,
+    "dgmm_psi_min": 0.05,
+    "dgmm_n_bootstrap": 1000,
+    "dgmm_niche_features": false,
+    "stratum_models": [
+      "ridge",
+      "rf"
+    ],
+    "stratum_cv_repeats": 3,
+    "gower_binary": "symmetric",
+    "gower_weights": {},
+    "pam_k": null,
+    "density_to_per_L": 1.0,
+    "pg_to_ug": 1e-06,
+    "soft_assign": true,
+    "env_vars": [
+      "temp",
+      "par",
+      "sal",
+      "nox",
+      "nh4",
+      "si",
+      "po4"
+    ],
+    "log_env": [
+      "par",
+      "nox",
+      "nh4",
+      "si",
+      "po4"
+    ],
+    "depth_match_tol": 8.0,
+    "date_tol_days": 1,
+    "drop_missing_env": false,
+    "cv": "station",
+    "cv_splits": 6,
+    "cv_repeats": 5,
+    "min_species_samples": 8,
+    "models": [
+      "ridge",
+      "enet",
+      "rf"
+    ],
+    "species_models": [
+      "ridge"
+    ],
+    "rf_trees": 200,
+    "name_map": {
+      "Coscinodiscus sp (ovate)": "Coscinodiscus sp",
+      "Trichodesmium sp (segment)": "Trichodesmium sp"
+    },
+    "station_aliases": {}
+  },
+  "selected": {
+    "k": 7,
+    "covariance": "tied"
+  },
+  "qc": {
+    "rows_raw": 1300,
+    "unmatched_species": [],
+    "split_rows_summed": 7,
+    "replicate_rows_averaged": 31,
+    "n_samples": 51,
+    "taxa_never_observed": []
+  },
+  "env_join_notes": [
+    [
+      "PB117",
+      "2025-02-09",
+      0.5,
+      "matched to env record dated 2025-02-08"
+    ],
+    [
+      "PB117",
+      "2025-08-15",
+      1.0,
+      "matched to env record dated 2025-08-16"
+    ],
+    [
+      "PB117",
+      "2026-04-29",
+      1.0,
+      "matched to env record dated 2026-04-30"
+    ]
+  ],
+  "dgmm_depth_strata": {
+    "surface_depth_max": 3.0,
+    "fits": {
+      "all": {
+        "n_taxa": 93,
+        "K1": 3,
+        "K2": 2,
+        "latent_dims": "(3,2)",
+        "BIC": 1643.3,
+        "n_clusters": 3,
+        "bootstrap_ARI_mean": 0.69,
+        "mean_assignment_certainty": 0.999
+      },
+      "surface": {
+        "n_taxa": 85,
+        "K1": 3,
+        "K2": 2,
+        "latent_dims": "(3,2)",
+        "BIC": 1606.6,
+        "n_clusters": 3,
+        "bootstrap_ARI_mean": 0.764,
+        "mean_assignment_certainty": 1.0
+      },
+      "bottom": {
+        "n_taxa": 77,
+        "K1": 2,
+        "K2": 2,
+        "latent_dims": "(3,1)",
+        "BIC": 1480.8,
+        "n_clusters": 2,
+        "bootstrap_ARI_mean": 0.843,
+        "mean_assignment_certainty": 1.0
+      }
+    },
+    "ARI_surface_vs_bottom_shared_taxa": 0.9079494624499725,
+    "n_samples": {
+      "surface": 38,
+      "bottom": 13
+    }
+  },
+  "method_comparison_gmm_dgmm_pam": {
+    "All depths (pooled)": {
+      "K_GMM": 7,
+      "K_DGMM": 3,
+      "K_PAM": 2,
+      "bootARI_GMM": 0.68,
+      "bootARI_DGMM": 0.69,
+      "bootARI_PAM": 0.9,
+      "ARI_GMM_DGMM": 0.41,
+      "ARI_GMM_PAM": 0.31,
+      "ARI_DGMM_PAM": 0.52
+    },
+    "Surface (< 3 m)": {
+      "K_GMM": 8,
+      "K_DGMM": 3,
+      "K_PAM": 2,
+      "bootARI_GMM": 0.67,
+      "bootARI_DGMM": 0.76,
+      "bootARI_PAM": 0.92,
+      "ARI_GMM_DGMM": 0.35,
+      "ARI_GMM_PAM": 0.27,
+      "ARI_DGMM_PAM": 0.77
+    },
+    "Bottom (>= 3 m)": {
+      "K_GMM": 7,
+      "K_DGMM": 2,
+      "K_PAM": 2,
+      "bootARI_GMM": 0.62,
+      "bootARI_DGMM": 0.84,
+      "bootARI_PAM": 0.91,
+      "ARI_GMM_DGMM": 0.36,
+      "ARI_GMM_PAM": 0.32,
+      "ARI_DGMM_PAM": 0.75
+    }
+  }
+}
